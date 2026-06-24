@@ -1,0 +1,60 @@
+.auth-page { min-height: 100vh; }
+.auth-page__split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+
+/* Visual side */
+.auth-page__visual { position: relative; overflow: hidden; }
+.auth-page__visual img { width: 100%; height: 100%; object-fit: cover; }
+.auth-page__visual-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,23,20,0.75) 0%, rgba(26,23,20,0.2) 60%);
+  display: flex; align-items: flex-end; padding: 48px;
+}
+.auth-page__visual-quote {
+  font-family: var(--font-display); font-style: italic;
+  font-size: 1.35rem; color: white; line-height: 1.5; max-width: 360px;
+}
+
+/* Form side */
+.auth-page__form-wrap {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface); padding: 40px 24px;
+}
+.auth-page__form-inner { width: 100%; max-width: 400px; }
+
+.auth-logo {
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--ink); display: block; margin-bottom: 40px;
+}
+.auth-logo { color: var(--accent); }
+
+.auth-page__form-inner h1 { font-size: 1.9rem; margin-bottom: 8px; }
+.auth-subtitle { color: var(--ink-muted); margin-bottom: 32px; }
+
+/* Input icons */
+.input-icon-wrap { position: relative; }
+.input-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-muted); pointer-events: none;
+}
+.input-icon-wrap .form-control { padding-left: 42px; }
+.pw-toggle {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-muted); cursor: pointer; display: flex;
+  transition: color var(--transition);
+}
+.pw-toggle:hover { color: var(--ink); }
+
+.form-control.error { border-color: var(--error); }
+.form-control.error:focus { box-shadow: 0 0 0 3px rgba(192,57,43,0.1); }
+.field-error { font-size: 0.78rem; color: var(--error); margin-top: 4px; }
+
+.auth-submit { width: 100%; justify-content: center; margin-top: 8px; }
+.auth-switch { text-align: center; margin-top: 20px; font-size: 0.88rem; color: var(--ink-muted); }
+.auth-switch a { color: var(--accent); font-weight: 500; }
+.auth-switch a:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .auth-page__split { grid-template-columns: 1fr; }
+  .auth-page__visual { display: none; }
+  .auth-page__form-wrap { min-height: 100vh; padding: 80px 24px 40px; }
+}

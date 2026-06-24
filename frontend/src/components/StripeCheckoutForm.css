@@ -1,0 +1,20 @@
+.stripe-loading { display: flex; align-items: center; justify-content: center; padding: 40px 0; }
+
+.stripe-form { display: flex; flex-direction: column; }
+
+.demo-banner {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--accent-light); color: var(--accent-dark);
+  font-size: 0.82rem; font-weight: 500;
+  padding: 10px 14px; border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.stripe-submit {
+  width: 100%; justify-content: center; gap: 8px; margin-top: 12px;
+}
+
+.stripe-secure-note {
+  text-align: center; font-size: 0.76rem; color: var(--ink-muted);
+  margin-top: 12px;
+}

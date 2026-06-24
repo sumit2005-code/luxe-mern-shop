@@ -1,0 +1,95 @@
+.checkout-page { padding: 100px 0 80px; min-height: 100vh; }
+
+.checkout-steps {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; margin-bottom: 48px;
+}
+.checkout-step {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.88rem; font-weight: 500; color: var(--ink-muted);
+  position: relative;
+}
+.checkout-step:not(:last-child)::after {
+  content: ''; width: 80px; height: 1px;
+  background: var(--border); margin: 0 16px;
+}
+.checkout-step__circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--surface); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.82rem; font-weight: 600; transition: all var(--transition);
+}
+.checkout-step.active .checkout-step__circle { background: var(--accent-light); border-color: var(--accent); color: var(--accent-dark); }
+.checkout-step.active { color: var(--ink); }
+.checkout-step.done .checkout-step__circle { background: var(--accent); border-color: var(--accent); color: white; }
+
+.checkout-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
+.checkout-content { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 36px; }
+.checkout-form h2 { font-size: 1.3rem; margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.checkout-next { width: 100%; justify-content: center; margin-top: 8px; }
+.checkout-btns { display: flex; gap: 12px; margin-top: 24px; }
+.checkout-btns .btn:last-child { flex: 1; justify-content: center; }
+
+.payment-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+.payment-option {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); cursor: pointer; transition: all var(--transition);
+  font-size: 0.92rem;
+}
+.payment-option:hover { border-color: var(--accent); background: var(--accent-light); }
+.payment-option.selected { border-color: var(--accent); background: var(--accent-light); }
+.payment-option input { display: none; }
+.payment-option svg { color: var(--ink-secondary); flex-shrink: 0; }
+.payment-option.selected svg { color: var(--accent-dark); }
+.payment-option__radio {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--border); transition: all var(--transition);
+  flex-shrink: 0;
+}
+.payment-option.selected .payment-option__radio { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px white; }
+
+.stripe-inline-wrap {
+  margin: 20px 0; padding: 22px;
+  background: var(--bg); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+}
+.card-paid-confirm {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--success-light); color: var(--success);
+  padding: 14px 18px; border-radius: var(--radius-md);
+  font-size: 0.9rem; font-weight: 500;
+}
+
+.review-payment-summary {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-top: 1px solid var(--border-light);
+  font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 8px;
+}
+
+.review-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+.review-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 0; border-bottom: 1px solid var(--border-light);
+}
+.review-item img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--radius-md); }
+.review-item > div { flex: 1; }
+.review-item > p { font-size: 0.95rem; white-space: nowrap; }
+
+.checkout-summary {
+  background: var(--surface); border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl); padding: 28px;
+  position: sticky; top: 90px;
+}
+.checkout-summary h3 { margin-bottom: 20px; }
+
+@media (max-width: 900px) {
+  .checkout-layout { grid-template-columns: 1fr; }
+  .checkout-summary { position: static; }
+  .checkout-step:not(:last-child)::after { width: 40px; margin: 0 8px; }
+}
+@media (max-width: 500px) {
+  .form-row { grid-template-columns: 1fr; }
+  .checkout-content { padding: 24px 20px; }
+}

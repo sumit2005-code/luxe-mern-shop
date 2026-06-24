@@ -1,0 +1,106 @@
+.products-page__header {
+  background: var(--surface); border-bottom: 1px solid var(--border-light);
+  padding: 48px 0 28px; margin-top: 68px;
+}
+.products-page__header h1 { font-size: 2rem; }
+.products-page__body {
+  display: grid; grid-template-columns: 260px 1fr;
+  gap: 32px; padding-top: 32px; padding-bottom: 64px; align-items: start;
+}
+
+/* Sidebar */
+.products-page__sidebar { position: sticky; top: 90px; }
+.filter-panel {
+  background: var(--surface); border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.filter-panel__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; border-bottom: 1px solid var(--border-light);
+}
+.filter-panel__header h3 { font-size: 1rem; }
+.filter-close { display: none; }
+.filter-group { padding: 18px 20px; border-bottom: 1px solid var(--border-light); }
+.filter-group h4 {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px;
+}
+.filter-option {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: 8px 12px; border-radius: var(--radius-sm);
+  font-size: 0.88rem; color: var(--ink-secondary); cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-option:hover { background: var(--surface-hover); color: var(--ink); }
+.filter-option.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 500; }
+.filter-panel > .btn { margin: 16px 20px 20px; width: calc(100% - 40px) !important; }
+
+.price-inputs { display: flex; align-items: center; gap: 8px; }
+.price-inputs span { color: var(--ink-muted); flex-shrink: 0; }
+.price-inputs .form-control { padding: 8px 12px; font-size: 0.85rem; }
+
+/* Sort bar */
+.products-sort-bar {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 12px; margin-bottom: 24px;
+}
+.filter-toggle { display: none; }
+.sort-select-wrap {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-full); padding: 8px 16px;
+  cursor: pointer; transition: border-color var(--transition);
+  position: relative;
+}
+.sort-select-wrap:hover { border-color: var(--ink); }
+.sort-select {
+  border: none; outline: none; background: transparent;
+  font-size: 0.88rem; color: var(--ink); cursor: pointer;
+  appearance: none; padding-right: 4px;
+}
+
+/* Pagination */
+.pagination {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin-top: 48px;
+}
+.pagination__btn {
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  font-size: 0.88rem; font-weight: 500; color: var(--ink-secondary);
+  border: 1.5px solid var(--border); transition: all var(--transition); cursor: pointer;
+}
+.pagination__btn:hover { border-color: var(--ink); color: var(--ink); }
+.pagination__btn.active {
+  background: var(--ink); border-color: var(--ink); color: white;
+}
+
+/* Empty */
+.products-empty {
+  grid-column: 1 / -1; text-align: center; padding: 80px 20px;
+}
+.products-empty__icon { font-size: 3rem; margin-bottom: 16px; }
+.products-empty h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.products-empty p { color: var(--ink-muted); }
+
+.filter-overlay { display: none; }
+
+/* Mobile & Tablet */
+@media (max-width: 900px) {
+  .products-page__body { grid-template-columns: 1fr; }
+  .products-page__sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 500;
+    width: 300px; background: var(--surface);
+    transform: translateX(-100%); transition: transform 0.3s ease;
+    overflow-y: auto; padding-top: 0;
+  }
+  .products-page__sidebar.open { transform: translateX(0); }
+  .filter-close { display: inline-flex; }
+  .filter-overlay {
+    display: block; position: fixed; inset: 0; z-index: 499;
+    background: rgba(26,23,20,0.4);
+  }
+  .filter-toggle { display: inline-flex; }
+  .products-sort-bar { justify-content: space-between; }
+}
+
+.product-skeleton-card { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-light); }
